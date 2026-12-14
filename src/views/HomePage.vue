@@ -165,7 +165,7 @@ watch(() => appStore.isRemindersEnabled, ( isEnabled: boolean ) => {
             v-if="isRemindersOfferShown"
             type="info"
             title="Новое: напоминания о днях рождения&nbsp;🔔"
-            comment="Приложение напомнит уведомлением в 10 утра, когда празднуете вы, близкий человек или кто-то из контактов. Для этого нужно разрешение на уведомления."
+            comment="Приложение напомнит уведомлением в полночь, когда празднуете вы, близкий человек или кто-то из контактов. Для этого нужно разрешение на уведомления."
             :dismiss-name="REMINDERS_OFFER_ALERT"
             :buttons="remindersOfferButtons"
         />

@@ -24,10 +24,10 @@ beforeEach(() => {
 });
 
 describe( 'напоминания о днях рождения', () => {
-  test( 'один именинник в 10 утра своего дня', () => {
+  test( 'один именинник в полночь своего дня', () => {
     const [ reminder ] = buildReminders( input({ contacts: [ contact( '1', 'Анна Петрова', 10, 20 ) ] }), morning );
 
-    expect( reminder.at ).toEqual( new Date( 2026, 9, 20, 10 ));
+    expect( reminder.at ).toEqual( new Date( 2026, 9, 20 ));
     expect( reminder.title ).toBe( '🎂 Сегодня празднует Анна Петрова' );
   });
 
@@ -40,11 +40,11 @@ describe( 'напоминания о днях рождения', () => {
     expect( reminders[ 0 ].body ).toBe( 'Мама, Вася и Лена. Самое время поздравить' );
   });
 
-  test( 'сегодняшний день рождения: до 10 утра ставится, после уже нет', () => {
+  test( 'день рождения ставится накануне, а после полуночи уже нет', () => {
     const today: TReminderInput = input({ contacts: [ contact( '1', 'Аня', 10, 14 ) ] });
 
-    expect( buildReminders( today, morning )).toHaveLength( 1 );
-    expect( buildReminders( today, new Date( 2026, 9, 14, 11 ))).toHaveLength( 0 );
+    expect( buildReminders( today, new Date( 2026, 9, 13, 23 ))).toHaveLength( 1 );
+    expect( buildReminders( today, morning )).toHaveLength( 0 );
   });
 
   test( 'свой день рождения отдельным уведомлением со своим id', () => {
@@ -71,7 +71,7 @@ describe( 'напоминания о днях рождения', () => {
   test( '29 февраля в невисокосный год переезжает на 1 марта', () => {
     const [ reminder ] = buildReminders( input({ contacts: [ contact( '1', 'Вася', 2, 29 ) ] }), morning );
 
-    expect( reminder.at ).toEqual( new Date( 2027, 2, 1, 10 ));
+    expect( reminder.at ).toEqual( new Date( 2027, 2, 1 ));
   });
 
   test( 'нажатие ведёт в открытку, к контактам или на главную', () => {

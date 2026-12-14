@@ -105,7 +105,7 @@ const {
             </div>
 
             <div :class="styles.userProfile__blockComment">
-              В 10 утра в день рождения: ваш, близкого человека и контактов&nbsp;🎂
+              В полночь, с началом дня рождения: ваш, близкого человека и контактов&nbsp;🎂
 
               <div v-if="isRemindersBlockedHintShown"
                    :class="styles.userProfile__hiddenBlock"

@@ -35,7 +35,7 @@ export type TReminder = {
   tap: TReminderTap,
 }
 
-const REMINDER_HOUR: number = 10;
+const REMINDER_HOUR: number = 0;
 const ADDITIONAL_ID: string = 'additional';
 const HOME_TAP: TReminderTap = { path: '/home' };
 const CHANNEL_ID: string = 'birthdays';
